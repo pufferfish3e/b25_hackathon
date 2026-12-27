@@ -192,3 +192,12 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# --- Percepta project ---
+# Image dataset is kept out of git (see data/README.md)
+data/dataset/
+# Trained model weights (~65 MB), produced by model.ipynb
+*.keras
+*.h5
+# OS files
+.DS_Store
+Thumbs.db
