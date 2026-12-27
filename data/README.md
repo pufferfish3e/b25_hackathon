@@ -1,26 +1,44 @@
 # Dataset
 
-The image dataset is not stored in this repository (it is about 420 MB). Earlier commits included it, but it has been removed from the working tree to keep the repo light.
+The pictures used to train Percepta are **not stored in this repo**, because they take up about 420 MB. This page explains how they were organised so you can rebuild the same setup.
 
-## Expected layout
+> **ELI5:** To teach the model what stairs look like, you show it lots of pictures of stairs in a folder called `stairs`. Same for potholes, doors and so on. The folder name is the answer the model learns.
 
-`model.ipynb` and `main.py` load images with `tf.keras.preprocessing.image_dataset_from_directory`, so each class is a folder:
+## Folder layout
+
+`model.ipynb` and `main.py` read pictures with Keras's `image_dataset_from_directory`. It treats each folder name as a label:
 
 ```
 data/dataset/
-├── train/
+├── train/          # pictures the model learns from
 │   ├── chair/
 │   ├── door/
 │   ├── ...
 │   └── table/
-└── test/
+└── test/           # pictures kept back for the final quiz
     ├── chair/
     └── ...
 ```
 
-## Classes and counts (as used for the hackathon)
+```mermaid
+flowchart LR
+    T["train/ (5,110 pictures)"] --> S{"80 / 20 split"}
+    S -- "80%" --> L["4,088 used for training"]
+    S -- "20%" --> X["1,022 set aside, not used"]
+    Q["test/ (410 pictures)"] --> E["Final score"]
+```
 
-| Class | Train | Test |
+## How many pictures per group
+
+```mermaid
+xychart-beta
+    title "Training pictures per group"
+    x-axis ["slippery hole", "pothole", "stairs", "chair", "obstacle", "no hazard", "door", "fence", "garbage bin", "table", "plant"]
+    y-axis "Pictures" 0 --> 2000
+    bar [1957, 971, 444, 383, 332, 240, 191, 167, 158, 152, 115]
+```
+
+| Group | Train | Test |
 |---|---:|---:|
 | chair | 383 | 24 |
 | door | 191 | 51 |
@@ -35,13 +53,15 @@ data/dataset/
 | table | 152 | 33 |
 | **Total** | **5,110** | **410** |
 
-The notebook trains on an 80% subset of `train/` (4,088 images). The classes are heavily imbalanced: `slippery_hole` alone is about 38% of the training set.
+The groups are very uneven. "Slippery hole" alone is about 38% of the training pictures, so the model sees it far more than anything else.
 
-## Getting the data
+## Getting the pictures
 
-The images were collected by the team from public sources during the hackathon (some are Roboflow Universe exports, going by their file names). To reproduce the run, check out the original dataset commit and copy the folder out:
+The team collected the pictures from public sources during the hackathon. Going by their file names, some came from Roboflow Universe.
+
+The full set is still in this repo's history. To copy it back into your working folder:
 
 ```bash
 git checkout 88009d0 -- data/dataset
-git restore --staged data/dataset   # keep it out of the next commit
+git restore --staged data/dataset   # keeps it out of your next commit
 ```
