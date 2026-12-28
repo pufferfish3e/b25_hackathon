@@ -1,99 +1,77 @@
-# Percepta 
+# Percepta web app
 
-Percepta is a smart, attachable camera that clips onto your glasses, running a lightweight ML model to continuously analyze your surroundings in real-time. Connected to a companion app, it detects nearby hazards and provides audio feedback to enhance awareness and transform how you interact with the world.
+This is the companion web app for [Percepta](../../README.md), a clip-on camera that warns blind and low-vision users about hazards on the path ahead. The app is a prototype built during the BuildingBloCS 2025 hackathon.
 
-## Why Percepta?
+> **ELI5:** The camera is the eyes. This app is the voice and the memory. It speaks the warning out loud and keeps a map of where hazards were found, so everyone using Percepta gets a heads-up.
 
-• **Smart Detection**: Our lightweight ML model uses CNNs to continuously analyze your environment in real-time, identifying common walkway hazards like stairs, curbs, potholes, and uneven surfaces. The system instantly flags potential risks for proactive support and safety.
+## Pages
 
-• **Hands-Free Alerts**: Get immediate, context-aware audio notifications directly through the device and your phone. Alert urgency automatically adjusts based on hazard severity and proximity, keeping you informed without overwhelming you.
+```mermaid
+flowchart LR
+    H["Home<br/>/"] --> D["Demo<br/>/percepta"]
+    H --> M["Hazard map<br/>/map"]
+    D --> T["Text-to-speech route<br/>/api/text-to-speech"]
+```
 
-• **GPS Hazard Mapping**: Every detected hazard is mapped and GPS-tagged, creating an evolving city map that warns you before reaching problem areas. Plan safer routes in real-time with advance notifications about potential obstacles.
+| Page | What it does |
+|---|---|
+| **Home** (`/`) | Explains Percepta and shows a 3D model of the clip-on camera that you can spin around. |
+| **Demo** (`/percepta`) | Lets you upload a picture. **Run Demo** shows a sample hazard warning, and **Test Notification** reads it out loud. |
+| **Hazard map** (`/map`) | Shows your location and about 50 sample hazards on a map, with a legend and pop-ups. |
 
-• **Community Intelligence**: Each detection is anonymously shared with users and local authorities, building a live hazard awareness network. Your personal safety alerts contribute to collective intelligence that benefits everyone's daily commutes and emergency response.
+The demo always reads the same sample warning. The hazard model from [`model.ipynb`](../../model.ipynb) isn't connected to the app yet.
 
-## Who can benefit from Percepta?
+## How the voice works
 
-Percepta is designed to empower blind and visually impaired individuals with greater awareness and safety in their surroundings. Whether you're navigating busy streets, exploring unfamiliar areas, or managing daily tasks, Percepta offers real-time support to help you stay informed, confident, and independent.
+```mermaid
+flowchart LR
+    B["Press 'Test Notification'"] --> R["/api/text-to-speech"]
+    R -- "ElevenLabs key set" --> E["Natural ElevenLabs voice"]
+    R -- "No key, or the call fails" --> W["Browser's built-in voice"]
+```
 
-## Tech Stack
+The app first asks ElevenLabs, a text-to-speech service, for a natural-sounding voice. If there's no API key or the request fails, it falls back to the voice built into the browser, so the demo always speaks.
 
-PWA
-- Next.js
-- Tailwind CSS
-- React-Three-Fiber (for 3D rendering)
-- Leafet (for map)
-- Framer Motion
+## Built with
 
-Model
-- Keras (Tensorflow)
+- **Next.js 15** and **React 19**: the web framework
+- **Tailwind CSS**: styling
+- **React Three Fiber**: the 3D camera model
+- **React Leaflet**: the hazard map
+- **Motion** (Framer Motion): animations
+- **ElevenLabs**: text-to-speech
 
-## Getting Started
+## Run it locally
 
-### Prerequisites
-
--   Node.js 18+
--   npm or yarn
-
-### Installation (PWA)
-
-1. Navigate to the website directory:
+You need **Node.js 18 or newer**.
 
 ```bash
 cd website/buildingblocs
-```
-
-2. Install dependencies:
-
-```bash
 npm install
-```
-
-3. Run the development server:
-
-```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
+Then open http://localhost:3000.
 
-## Key Components
+To use the ElevenLabs voice, create `.env.local` in this folder:
 
-### Interactive Map
+```
+ELEVENLABS_API_KEY=your_key_here
+```
 
-Community hazard mapping with:
+### Scripts
 
--   Real-time user location detection
--   50+ sample hazard markers
--   Animated markers and popups
--   Legend and error handling
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app with live reload |
+| `npm run build` | Builds the app for production |
+| `npm run start` | Runs the production build |
+| `npm run lint` | Checks the code with ESLint |
 
-### File Upload
+## Team
 
-Drag-and-drop interface supporting:
-
--   Image validation (JPG, PNG, GIF, BMP)
--   5MB file size limit
--   Preview functionality
--   Error handling
-
-## Scripts
-
--   `npm run dev` - Start development server
--   `npm run build` - Build for production
--   `npm run start` - Start production server
--   `npm run lint` - Run ESLint
-
-
-## Contributing
-
-This project was created for the B25 Hackathon by Team Percepta:
-
--   Kendrick
--   Wei Chong
--   Tony
--   Mahek
+Built by Team b25 (Kendrick, Wei Chong, Tony and Mahek) for BuildingBloCS 2025.
 
 ## License
 
-MIT License - see [LICENSE](../../LICENSE) file for details.
+MIT. See [LICENSE](../../LICENSE).
